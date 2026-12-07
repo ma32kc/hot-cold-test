@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta name="robots" content="noindex, nofollow">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#4cc9f0" />
+    <title>Горячо — Холодно</title>
+    <script src="https://game-cdn.poki.com/scripts/v2/poki-sdk.js"></script>
+    <script type="module" crossorigin src="./assets/index-BA0Q00mI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DI1ErS9Q.css">
+  </head>
+  <body>
+    <div id="loading"><div class="loader"><i></i><i></i><i></i></div></div>
+
+    <!-- ================= Меню ================= -->
+    <section id="menu" class="screen hidden">
+      <canvas id="globe"></canvas>
+      <div class="menu-ui">
+        <h1 class="logo">
+          <span class="w hot" data-i18n="titleHot"></span>
+          <span class="w cold" data-i18n="titleCold"></span>
+        </h1>
+        <p class="tagline" data-i18n="subtitle"></p>
+
+        <button class="btn big go" id="btn-campaign"><span class="ic" data-ic="map"></span><span data-i18n="campaign"></span><b class="star-badge" id="campaign-stars"></b></button>
+        <div class="meta-row">
+          <button class="btn mode sun" id="btn-daily"><span class="ic" data-ic="calendar"></span><span data-i18n="daily"></span><b class="star-badge" id="daily-badge"></b></button>
+          <button class="btn mode" id="btn-atlas"><span class="ic" data-ic="book"></span><span data-i18n="atlas"></span><b class="star-badge" id="atlas-badge"></b></button>
+        </div>
+        <div class="quick-label"><span data-i18n="quick"></span></div>
+        <div class="diff" id="diff">
+          <button data-d="easy"><span class="ic" data-ic="t1"></span><span data-i18n="easy"></span></button>
+          <button data-d="normal"><span class="ic" data-ic="t2"></span><span data-i18n="normal"></span></button>
+          <button data-d="hard"><span class="ic" data-ic="t3"></span><span data-i18n="hard"></span></button>
+        </div>
+        <p class="diff-desc" id="diff-desc"></p>
+
+        <div class="modes">
+          <button class="btn mode" id="btn-solo"><span class="ic" data-ic="pin"></span><span data-i18n="soloShort"></span></button>
+          <button class="btn mode hot" id="btn-bot"><span class="ic" data-ic="bot"></span><span data-i18n="bot"></span></button>
+          <button class="btn mode cold" id="btn-local"><span class="ic" data-ic="duel"></span><span data-i18n="duelShort"></span></button>
+        </div>
+        <div class="menu-foot">
+          <button class="btn round" id="btn-rules" aria-label="help"><span class="ic" data-ic="help"></span></button>
+          <div class="stats" id="stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= Уровни (кампания) ================= -->
+    <section id="levels" class="screen hidden">
+      <header class="lv-head">
+        <button class="btn round sm" id="lv-back" aria-label="back"><span class="ic" data-ic="back"></span></button>
+        <h2 data-i18n="campaign"></h2>
+        <b class="star-badge" id="lv-total"></b>
+        <button class="btn round sm hidden" id="lv-rating" aria-label="leaderboard"><span class="ic" data-ic="trophy"></span></button>
+      </header>
+      <div class="packs" id="packs"></div>
+    </section>
+
+    <!-- ================= Мой атлас ================= -->
+    <section id="atlas" class="screen hidden">
+      <header class="lv-head">
+        <button class="btn round sm" id="atlas-back" aria-label="back"><span class="ic" data-ic="back"></span></button>
+        <h2 data-i18n="atlas"></h2>
+      </header>
+      <div class="atlas-card">
+        <div class="atlas-progress"><b id="atlas-count"></b><div class="bar"><i id="atlas-bar"></i></div></div>
+        <div class="atlas-map" id="atlas-map"></div>
+        <div class="atlas-tip" id="atlas-tip"></div>
+      </div>
+    </section>
+
+    <!-- ================= Игра ================= -->
+    <section id="game" class="screen hidden">
+      <div id="map-wrap">
+        <div id="map"></div>
+      </div>
+
+      <header class="hud">
+        <button class="btn round sm" id="btn-menu" aria-label="menu"><span class="ic" data-ic="close"></span></button>
+        <div class="players">
+          <div class="pl p0" id="pl0"><span class="ava"></span><span class="nm"></span><b class="cnt"></b></div>
+          <div class="pl p1" id="pl1"><span class="ava"></span><span class="nm"></span><b class="cnt"></b></div>
+        </div>
+        <button class="btn round sm" id="btn-sound" aria-label="sound"></button>
+      </header>
+
+      <div class="thermo" id="thermo">
+        <div class="tube"><div class="ticks" id="ticks"></div><div class="merc" id="merc"></div></div>
+        <div class="bulb" id="bulb"></div>
+        <div class="tag" id="thermo-tag"></div>
+      </div>
+
+      <div class="zoom">
+        <button class="btn round sm" id="z-in" aria-label="zoom in"><span class="ic" data-ic="plus"></span></button>
+        <button class="btn round sm" id="z-out" aria-label="zoom out"><span class="ic" data-ic="minus"></span></button>
+        <button class="btn round sm" id="z-reset" aria-label="fit"><span class="ic" data-ic="fit"></span></button>
+      </div>
+
+      <div id="fx"></div>
+      <div id="coach" class="coach hidden"><p id="coach-text"></p><button class="btn go" id="coach-ok" data-i18n="gotIt"></button></div>
+
+      <div class="dock" id="dock">
+        <div class="turn" id="status"></div>
+        <div class="dock-row">
+          <button class="btn round" id="btn-search" aria-label="search"><span class="ic" data-ic="search"></span></button>
+          <div class="pick" id="pick-name"></div>
+          <button class="btn round hot hidden" id="btn-random" aria-label="random"><span class="ic" data-ic="dice"></span></button>
+          <button class="btn go" id="btn-confirm"></button>
+        </div>
+        <div class="bonus-row" id="bonuses"></div>
+      </div>
+    </section>
+
+    <!-- Поиск страны (нижняя шторка) -->
+    <div id="sheet" class="sheet hidden">
+      <div class="sheet-card">
+        <div class="sheet-head">
+          <span class="ic" data-ic="search"></span>
+          <input id="search" type="text" autocomplete="off" data-i18n-ph="search" />
+          <button class="btn round sm" id="sheet-close" aria-label="close"><span class="ic" data-ic="close"></span></button>
+        </div>
+        <ul id="suggest"></ul>
+      </div>
+    </div>
+
+    <div id="modal" class="modal hidden">
+      <div class="modal-card" id="modal-card"></div>
+    </div>
+
+  </body>
+</html>
